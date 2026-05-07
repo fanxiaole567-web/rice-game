@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>稻米造血 · 游戏化教学</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0B1F3A;
+  color: #fff;
+}
+.section {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+button {
+  padding: 12px 24px;
+  margin-top: 20px;
+  background: #00E5FF;
+  border: none;
+  color: #000;
+  font-size: 18px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.hidden { display: none; }
+.glow {
+  animation: glow 1.5s infinite alternate;
+}
+@keyframes glow {
+  from { box-shadow: 0 0 10px #00E5FF; }
+  to { box-shadow: 0 0 25px #00FF88; }
+}
+</style>
+</head>
+<body>
+
+<div class="section" id="start">
+  <h1>稻米造血系统</h1>
+  <p>GENETIC ENGINEERING MISSION</p>
+  <button class="glow" onclick="next('mission')">START</button>
+</div>
+
+<div class="section hidden" id="mission">
+  <h2>任务：构建水稻造血工厂</h2>
+  <button onclick="next('level1')">开始第一关</button>
+</div>
+
+<div class="section hidden" id="level1">
+  <h2>LEVEL 1：获取基因</h2>
+  <p>PCR扩增目标基因</p>
+  <button onclick="next('level2')">完成</button>
+</div>
+
+<div class="section hidden" id="level2">
+  <h2>LEVEL 2：构建载体</h2>
+  <p>基因装入表达载体</p>
+  <button onclick="next('level3')">完成</button>
+</div>
+
+<div class="section hidden" id="level3">
+  <h2>LEVEL 3：导入细胞</h2>
+  <p>农杆菌转化</p>
+  <button onclick="next('level4')">完成</button>
+</div>
+
+<div class="section hidden" id="level4">
+  <h2>LEVEL 4：质量检测</h2>
+  <p>三重检测完成</p>
+  <button onclick="next('success')">完成</button>
+</div>
+
+<div class="section hidden" id="success">
+  <h1>🎉 构建成功</h1>
+  <p>水稻造血工厂已完成</p>
+</div>
+
+<script>
+function next(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
